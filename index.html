@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ava Miolla · AP Chem Study Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-light:  #f0fdf7;
+      --purple-pale:   #e0faed;
+      --purple-mid:    #48bb85;
+      --purple-main:   #219653;
+      --purple-dark:   #155e4f;
+      --purple-deeper: #0d4a3a;
+      --gold:          #ff3b7f;
+      --gold-dark:     #d41b6e;
+      --gold-light:    #ffe8f3;
+      --white:         #ffffff;
+      --text-dark:     #1a0d26;
+      --text-mid:      #3a5a4a;
+      --text-light:    #6b8a7f;
+      --exam-red:      #d63030;
+      --exam-red-bg:   #fff0f0;
+      --green-check:   #4caf7d;
+      --shadow:        0 4px 24px rgba(34,150,83,.10);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--purple-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--purple-deeper) 0%, var(--purple-dark) 45%, #9a78e8 100%);
+      color: #fff;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: -60% -40%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(255,255,255,.07) 0%, transparent 65%);
+      animation: halo 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes halo { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.1) rotate(6deg); } }
+    .header-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      letter-spacing: -.01em;
+      margin-bottom: .35rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    header h1 .accent { color: var(--gold); }
+    .tagline {
+      font-size: clamp(.88rem, 2.2vw, 1.1rem);
+      font-style: italic;
+      opacity: .88;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,.12);
+      border: 2px solid rgba(255,255,255,.28);
+      border-radius: 60px;
+      padding: .7rem 1.6rem .7rem 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+    .countdown-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 2ch;
+      text-align: center;
+    }
+    .countdown-label { font-size: .78rem; line-height: 1.45; opacity: .9; text-align: left; }
+    .countdown-label strong { display: block; font-size: .9rem; letter-spacing: .02em; }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+
+    /* ── MOTIVATION BANNER ── */
+    .mot-banner {
+      background: linear-gradient(to right, var(--gold-light), #fffcf0);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+    }
+    .mot-icon  { font-size: 1.5rem; line-height: 1; flex-shrink: 0; margin-top: .1rem; }
+    .mot-title { font-size: .92rem; font-weight: 600; color: #d41b6e; margin-bottom: .15rem; }
+    .mot-text  { font-size: .8rem; color: #ff3b7f; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--purple-dark);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--purple-mid), transparent);
+      margin-left: .5rem;
+      border-radius: 2px;
+    }
+
+    /* ── CALENDAR ── */
+    .calendar-scroll { overflow-x: auto; padding-bottom: .5rem; }
+    .month-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--purple-dark);
+      margin-bottom: .6rem;
+      font-weight: 700;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      min-width: 440px;
+      margin-bottom: 1.5rem;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: .67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-mid);
+      padding: .35rem 0;
+    }
+    .cal-head.weekend { color: var(--purple-mid); }
+    .cal-cell {
+      border-radius: 10px;
+      padding: .45rem .4rem .5rem;
+      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform .15s, box-shadow .15s;
+      cursor: pointer;
+    }
+    .cal-cell:not(.empty):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(34,150,83,.2);
+      z-index: 1;
+      position: relative;
+    }
+    .cal-cell.empty { background: transparent; min-height: 0; }
+    .cal-num   { font-size: .76rem; font-weight: 700; color: var(--text-dark); line-height: 1; }
+    .cal-topic { font-size: .59rem; line-height: 1.35; font-weight: 500; margin-top: 1px; }
+
+    /* Topic colour classes (12 shades) */
+    .t0  { background: #f0fdf7; } .t0  .cal-topic { color: #0d7a4f; }
+    .t1  { background: #e0faed; } .t1  .cal-topic { color: #0d7a4f; }
+    .t2  { background: #d0f7e3; } .t2  .cal-topic { color: #0a5f42; }
+    .t3  { background: #c0f5d9; } .t3  .cal-topic { color: #0a5f42; }
+    .t4  { background: #a8f0ca; } .t4  .cal-topic { color: #055839; }
+    .t5  { background: #90ebbb; } .t5  .cal-topic { color: #055839; }
+    .t6  { background: #78e6ac; } .t6  .cal-topic { color: #044c32; } .t6 .cal-num { color: #fff; }
+    .t7  { background: #60e09d; } .t7  .cal-topic { color: #fff; font-weight: 600; } .t7 .cal-num { color: #d0f7e3; }
+    .t8  { background: #48bb85; } .t8  .cal-topic { color: #e0faed; font-weight: 600; } .t8 .cal-num { color: #fff; }
+    .t9  { background: #3aaa7d; } .t9  .cal-topic { color: #e0faed; font-weight: 600; } .t9 .cal-num { color: #fff; }
+    .t10 { background: #2c9975; } .t10 .cal-topic { color: #d0f7e3; font-weight: 700; } .t10 .cal-num { color: #fff; }
+    .t11 { background: #1e886d; } .t11 .cal-topic { color: #c0f5d9; font-weight: 700; } .t11 .cal-num { color: #fff; }
+
+    .rev  { background: #f0fdf7; } .rev .cal-topic  { color: var(--text-light); font-style: italic; }
+    .prac { background: var(--gold-light); border: 2px solid #ff3b7f; }
+    .prac .cal-topic { color: var(--gold-dark); font-weight: 700; }
+    .prac .cal-num   { color: #d41b6e; }
+    .exam-day { background: var(--exam-red-bg); border: 2.5px solid var(--exam-red); }
+    .exam-day .cal-num   { color: var(--exam-red); font-size: .85rem; }
+    .exam-day .cal-topic { color: var(--exam-red); font-weight: 700; font-size: .62rem; }
+
+    /* ── LEGEND ── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      margin-top: .75rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--purple-light);
+    }
+    .legend-item { display: flex; align-items: center; gap: .35rem; font-size: .72rem; color: var(--text-mid); }
+    .legend-dot  { width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0; }
+
+    /* ── TWO-COLUMN LAYOUT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── DAILY PLAN ── */
+    .plan-block { display: flex; gap: 1rem; margin-bottom: .65rem; }
+    .plan-icon  {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .plan-right { flex: 1; }
+    .plan-time {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-size: .7rem; font-weight: 700;
+      padding: .2rem .65rem; border-radius: 20px;
+      margin-bottom: .2rem; letter-spacing: .02em;
+    }
+    .plan-title { font-size: .87rem; font-weight: 600; color: var(--text-dark); }
+    .plan-desc  { font-size: .77rem; color: var(--text-light); line-height: 1.55; margin-top: .15rem; }
+    .plan-connector {
+      width: 2px; height: 16px;
+      background: var(--purple-light);
+      margin: 0 0 .65rem calc(38px + 1rem);
+      border-radius: 2px;
+    }
+    .plan-note {
+      margin-top: 1rem;
+      background: var(--purple-light);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-size: .78rem;
+      color: var(--text-mid);
+    }
+
+    /* ── TIPS ── */
+    .tip-item {
+      display: flex; gap: .75rem;
+      padding-bottom: 1rem; margin-bottom: 1rem;
+      border-bottom: 1px solid var(--purple-light);
+    }
+    .tip-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .tip-icon  { font-size: 1.2rem; line-height: 1; flex-shrink: 0; margin-top: .1rem; }
+    .tip-title { font-size: .82rem; font-weight: 700; color: var(--purple-dark); margin-bottom: .18rem; }
+    .tip-desc  { font-size: .74rem; color: var(--text-light); line-height: 1.55; }
+
+    .quote-card {
+      background: linear-gradient(135deg, var(--purple-light), var(--gold-light));
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+    .quote-card em { display: block; margin-bottom: .35rem; font-style: italic; }
+    .quote-card strong { color: var(--purple-dark); }
+
+    /* ── PROGRESS TRACKER ── */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .progress-header .section-title { margin-bottom: 0; }
+    .progress-meta { text-align: right; }
+    .pbar-outer {
+      height: 10px;
+      background: var(--purple-light);
+      border-radius: 999px;
+      overflow: hidden;
+      width: 150px;
+      margin-bottom: .25rem;
+    }
+    .pbar-inner {
+      height: 100%;
+      background: linear-gradient(to right, var(--purple-main), var(--gold));
+      border-radius: 999px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+      width: 0%;
+    }
+    .pbar-text { font-size: .73rem; color: var(--text-light); }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: .65rem;
+    }
+    .topic-item {
+      display: flex; align-items: center; gap: .7rem;
+      background: #ffe8f3;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      padding: .7rem .9rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .15s;
+      user-select: none;
+    }
+    .topic-item:hover { background: #ffd6e8; border-color: #ff3b7f; transform: translateY(-1px); }
+    .topic-item.done  { background: #edfaf3; border-color: var(--green-check); }
+    .topic-item.done:hover { background: #e2f7ec; }
+    .topic-cb {
+      width: 22px; height: 22px;
+      border: 2.5px solid #ff3b7f;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: .85rem;
+      transition: background .2s, border-color .2s;
+      color: transparent;
+    }
+    .topic-item.done .topic-cb { background: var(--green-check); border-color: var(--green-check); color: #fff; }
+    .topic-name { font-size: .82rem; font-weight: 500; color: var(--text-dark); transition: color .2s; }
+    .topic-item.done .topic-name { text-decoration: line-through; color: var(--text-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: .75rem;
+      color: var(--text-light);
+    }
+    footer strong { color: var(--purple-main); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+      animation: modalSlideIn .3s ease-out;
+    }
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: color .2s;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      color: var(--text-dark);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .modal-icon {
+      font-size: 2.5rem;
+    }
+    .modal-date {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .modal-description {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--purple-light);
+      border-radius: 12px;
+      border-left: 4px solid #ff3b7f;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      header { padding: 2rem 1rem 1.5rem; }
+      header h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+      header .tagline { font-size: clamp(.75rem, 2vw, .95rem); margin-bottom: 1rem; }
+      .container { padding: 1.5rem 1rem 2.5rem; }
+      .countdown-box { flex-direction: column; gap: .6rem; padding: .6rem 1.2rem; }
+      .countdown-number { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+      .countdown-label { font-size: .7rem; text-align: center; }
+      .countdown-label strong { font-size: .85rem; }
+      .card { padding: 1.2rem; margin-bottom: 1.5rem; }
+      .section-title { font-size: 1.15rem; margin-bottom: 1rem; }
+      .cal-cell { min-height: 58px; padding: .4rem .35rem .5rem; }
+      .cal-topic { font-size: .52rem; }
+      .cal-num { font-size: .7rem; }
+      .mot-banner { padding: .85rem 1rem; gap: .6rem; }
+      .mot-icon { font-size: 1.3rem; }
+      .mot-title { font-size: .85rem; }
+      .mot-text { font-size: .75rem; }
+      .legend { flex-direction: column; gap: .3rem .8rem; }
+      .legend-item { font-size: .68rem; }
+      .plan-time { font-size: .65rem; padding: .15rem .6rem; }
+      .plan-title { font-size: .8rem; }
+      .plan-desc { font-size: .7rem; }
+      .plan-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .plan-connector { width: 2px; margin: 0 0 .5rem calc(32px + 1rem); }
+      .quote-card { padding: .85rem 1rem; font-size: .75rem; }
+      .quote-card em { margin-bottom: .25rem; }
+      .tip-item { padding-bottom: .75rem; margin-bottom: .75rem; }
+      .tip-icon { font-size: 1.1rem; }
+      .tip-title { font-size: .77rem; margin-bottom: .12rem; }
+      .tip-desc { font-size: .7rem; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .topic-item { padding: .6rem .8rem; }
+      .topic-name { font-size: .78rem; }
+      footer { padding: 1.25rem 1rem 2rem; font-size: .7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <h1>Ava <span class="accent">Miolla's</span> AP Chem Hub ⚗️</h1>
+    <p class="tagline">"You've got this, Ava! Every hour you study is a point on the exam."</p>
+    <div class="countdown-box">
+      <div class="countdown-number" id="js-days">–</div>
+      <div class="countdown-label">
+        days until<br>
+        <strong>AP Chem Exam · May 5</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ MAIN ══ -->
+<div class="container">
+
+  <!-- Daily motivation -->
+  <div class="mot-banner">
+    <div class="mot-icon" id="js-mot-icon">✨</div>
+    <div>
+      <div class="mot-title" id="js-mot-title">Loading your daily boost…</div>
+      <div class="mot-text"  id="js-mot-text"></div>
+    </div>
+  </div>
+
+  <!-- ── CALENDAR ── -->
+  <div class="card">
+    <h2 class="section-title">📅 Study Calendar</h2>
+    <div style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: #ffe8f3; border-radius: 10px; border-left: 4px solid #ff3b7f; font-size: 0.85rem; color: var(--text-mid); line-height: 1.5;">
+      💡 <strong>Tip:</strong> Click on any day in the calendar to see that day's assignment details!
+    </div>
+    <div class="calendar-scroll">
+      <div class="month-label">April 2026</div>
+      <div class="cal-grid" id="js-april"></div>
+      <div class="month-label">May 2026</div>
+      <div class="cal-grid" id="js-may"></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot t0" style="border:1px solid #c4aef0;"></div>Topic Study Day</div>
+      <div class="legend-item"><div class="legend-dot rev" style="border:1px solid #d8d0f0;"></div>Light Review / Weekend</div>
+      <div class="legend-item"><div class="legend-dot prac" style="border:2px solid #e0a830;"></div>Full Practice Exam</div>
+      <div class="legend-item"><div class="legend-dot exam-day" style="border:2px solid var(--exam-red);"></div>🎓 Exam Day!</div>
+    </div>
+  </div>
+
+  <!-- ── PROGRESS TRACKER ── -->
+  <div class="card">
+    <div class="progress-header">
+      <h2 class="section-title">✅ Progress Tracker</h2>
+      <div class="progress-meta">
+        <div class="pbar-outer"><div class="pbar-inner" id="js-pbar"></div></div>
+        <div class="pbar-text" id="js-pbar-text">0 / 15 topics</div>
+      </div>
+    </div>
+    <div class="topics-grid" id="js-topics"></div>
+  </div>
+
+  <!-- ── DAILY PLAN + TIPS ── -->
+  <div class="two-col">
+
+    <!-- Daily plan -->
+    <div class="card">
+      <h2 class="section-title">⏱️ Daily Study Plan (20 min/day)</h2>
+
+      <!-- APRIL WEEK 1 -->
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--purple-light);">
+        <div style="font-weight: 600; color: var(--purple-dark); margin-bottom: 0.75rem;">Week 1 (Apr 1–7)</div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">1️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Mon, Apr 1</span>
+            <div class="plan-title">Atomic Structure Basics</div>
+            <div class="plan-desc">Review electron configurations, orbitals (s, p, d, f), and the periodic table organization. Learn notation for orbital diagrams.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#e3d9ff;">2️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Tue, Apr 2</span>
+            <div class="plan-title">Quantum Numbers & Electron Config</div>
+            <div class="plan-desc">Master principal, angular, magnetic, and spin quantum numbers. Practice writing electron configurations for atoms and ions.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">3️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Wed, Apr 3</span>
+            <div class="plan-title">Periodic Trends</div>
+            <div class="plan-desc">Study atomic radius, ionization energy, electron affinity, and electronegativity. Understand why trends occur.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d9ccff;">4️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Thu, Apr 4</span>
+            <div class="plan-title">Light Review: Atoms & Trends</div>
+            <div class="plan-desc">Review days 1–3. Do quick practice problems on orbital notation and periodic trends. Relax and consolidate.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#c7b4ff;">5️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Fri, Apr 5</span>
+            <div class="plan-title">Light Review: Rest Day</div>
+            <div class="plan-desc">Weekend preview. Skim week 2 topics. Get good sleep — your brain consolidates memories while you rest.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APRIL WEEK 2 -->
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--purple-light);">
+        <div style="font-weight: 600; color: var(--purple-dark); margin-bottom: 0.75rem;">Week 2 (Apr 6–12)</div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">6️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sat, Apr 6</span>
+            <div class="plan-title">Ionic Bonding</div>
+            <div class="plan-desc">Study formation of ionic bonds, writing formulas, and predicting charges. Learn Born-Haber cycle basics.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#e3d9ff;">7️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sun, Apr 7</span>
+            <div class="plan-title">Covalent Bonding</div>
+            <div class="plan-desc">Master polar vs. nonpolar bonds, electronegativity differences, and types of covalent bonds (sigma/pi).</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">8️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Mon, Apr 8</span>
+            <div class="plan-title">Lewis Structures</div>
+            <div class="plan-desc">Practice drawing Lewis structures for atoms, molecules, and polyatomic ions. Understand formal charges and resonance.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d9ccff;">9️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Tue, Apr 9</span>
+            <div class="plan-title">VSEPR & Molecular Geometry</div>
+            <div class="plan-desc">Use VSEPR theory to predict molecular shapes. Learn linear, trigonal planar, tetrahedral, trigonal bipyramidal, and octahedral.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#c7b4ff;">🔟</div>
+          <div class="plan-right">
+            <span class="plan-time">Wed, Apr 10</span>
+            <div class="plan-title">Intermolecular Forces Intro</div>
+            <div class="plan-desc">Study hydrogen bonding, dipole-dipole interactions, and London dispersion forces. Connect to molecular geometry.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">1️⃣1️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Thu, Apr 11</span>
+            <div class="plan-title">Light Review: Bonding</div>
+            <div class="plan-desc">Review bonding concepts. Do 15 practice problems on Lewis structures and molecular geometry.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">1️⃣2️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Fri, Apr 12</span>
+            <div class="plan-title">Light Review: Rest Day</div>
+            <div class="plan-desc">Relax and refresh. Weekend coming — stay consistent with your 20-minute sessions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APRIL WEEK 3 -->
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--purple-light);">
+        <div style="font-weight: 600; color: var(--purple-dark); margin-bottom: 0.75rem;">Week 3 (Apr 13–19)</div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">1️⃣3️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sat, Apr 13</span>
+            <div class="plan-title">Stoichiometry Basics</div>
+            <div class="plan-desc">Review mole concept, molar mass, and converting between moles and grams. Practice dimensional analysis.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#e3d9ff;">1️⃣4️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sun, Apr 14</span>
+            <div class="plan-title">Chemical Equations & Rxn Types</div>
+            <div class="plan-desc">Balance chemical equations. Learn combustion, synthesis, decomposition, and redox reactions.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">1️⃣5️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Mon, Apr 15</span>
+            <div class="plan-title">Gas Laws (Ideal & Real)</div>
+            <div class="plan-desc">Master PV = nRT, Dalton's law, Graham's law, and kinetic-molecular theory. Practice gas calculations.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d9ccff;">1️⃣6️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Tue, Apr 16</span>
+            <div class="plan-title">More Gas Laws & Pressure</div>
+            <div class="plan-desc">Study partial pressure, mole fractions, and gas behavior at different conditions. Do pressure-volume problems.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#c7b4ff;">1️⃣7️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Wed, Apr 17</span>
+            <div class="plan-title">Solutions & Concentration</div>
+            <div class="plan-desc">Learn molarity, molality, and percent composition. Practice dilution problems and percent yield calculations.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">1️⃣8️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Thu, Apr 18</span>
+            <div class="plan-title">Light Review: Gas Laws & Solutions</div>
+            <div class="plan-desc">Review gas laws and solution properties. Do 10 calculation-based practice problems.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">1️⃣9️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Fri, Apr 19</span>
+            <div class="plan-title">Light Review: Rest Day</div>
+            <div class="plan-desc">Midpoint reflection! You're 3 weeks in. Rest well and stay motivated.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APRIL WEEK 4 -->
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--purple-light);">
+        <div style="font-weight: 600; color: var(--purple-dark); margin-bottom: 0.75rem;">Week 4 (Apr 20–26)</div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">2️⃣0️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sat, Apr 20</span>
+            <div class="plan-title">Thermodynamics: Heat & Energy</div>
+            <div class="plan-desc">Study heat capacity, specific heat, and enthalpy. Learn q = mcΔT and Hess's law with enthalpy calculations.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#e3d9ff;">2️⃣1️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sun, Apr 21</span>
+            <div class="plan-title">Entropy & Gibbs Free Energy</div>
+            <div class="plan-desc">Understand entropy changes, ΔG = ΔH - TΔS, and predicting spontaneity. Practice thermodynamic calculations.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">2️⃣2️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Mon, Apr 22</span>
+            <div class="plan-title">Reaction Rates & Rate Laws</div>
+            <div class="plan-desc">Study rate law expressions, reaction orders, and rate constants. Practice determining rate laws from experimental data.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d9ccff;">2️⃣3️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Tue, Apr 23</span>
+            <div class="plan-title">Kinetics: Mechanisms & Catalysts</div>
+            <div class="plan-desc">Learn reaction mechanisms, elementary steps, rate-determining step, and how catalysts work without being consumed.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#c7b4ff;">2️⃣4️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Wed, Apr 24</span>
+            <div class="plan-title">Chemical Equilibrium</div>
+            <div class="plan-desc">Master Keq, ICE tables, and solving equilibrium problems. Understand forward and reverse reaction rates at equilibrium.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">2️⃣5️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Thu, Apr 25</span>
+            <div class="plan-title">Light Review: Thermo & Kinetics</div>
+            <div class="plan-desc">Review heat, entropy, rates, and equilibrium. Do 10 multi-step problems integrating these concepts.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">2️⃣6️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Fri, Apr 26</span>
+            <div class="plan-title">Light Review: Rest Day</div>
+            <div class="plan-desc">Almost there! Hydrate, rest, and prepare for the final push with acid-base and electrochemistry.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APRIL WEEK 5 + MAY WEEK 1 -->
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--purple-light);">
+        <div style="font-weight: 600; color: var(--purple-dark); margin-bottom: 0.75rem;">Week 5 (Apr 27–30) & Finals (May 1–4)</div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">2️⃣7️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sat, Apr 27</span>
+            <div class="plan-title">Acid-Base Fundamentals</div>
+            <div class="plan-desc">Review strong vs. weak acids/bases, pH and pOH calculations, and the autoionization of water (Kw).</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#e3d9ff;">2️⃣8️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Sun, Apr 28</span>
+            <div class="plan-title">Buffers & Titrations</div>
+            <div class="plan-desc">Study buffer systems, Henderson-Hasselbalch equation, and acid-base titration curves (equivalence point, indicator selection).</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">2️⃣9️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Mon, Apr 29</span>
+            <div class="plan-title">Redox Reactions</div>
+            <div class="plan-desc">Master oxidation states, balancing redox equations, and identifying oxidizing/reducing agents in half-reactions.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d9ccff;">3️⃣0️⃣</div>
+          <div class="plan-right">
+            <span class="plan-time">Tue, Apr 30</span>
+            <div class="plan-title">Electrochemistry Cells</div>
+            <div class="plan-desc">Learn galvanic vs. electrolytic cells, standard reduction potentials, ΔG and Ecell relationships, and Faraday's law.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#c7b4ff;">📝</div>
+          <div class="plan-right">
+            <span class="plan-time">Wed, May 1</span>
+            <div class="plan-title">Full Practice Exam 1</div>
+            <div class="plan-desc">Take a complete, timed AP Chemistry practice exam under test conditions. Review answers carefully afterward.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#ede7ff;">🔄</div>
+          <div class="plan-right">
+            <span class="plan-time">Thu, May 2</span>
+            <div class="plan-title">Review & Error Analysis I</div>
+            <div class="plan-desc">Review Practice Exam 1. Identify weak areas and create a targeted review list for final days.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#fdf3d7;">🔄</div>
+          <div class="plan-right">
+            <span class="plan-time">Fri, May 3</span>
+            <div class="plan-title">Light Review & Final Prep</div>
+            <div class="plan-desc">Review your weak topics one more time. Light flashcards on key facts. Stay calm and confident.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d63030;" style="color: white;">📝</div>
+          <div class="plan-right">
+            <span class="plan-time">Sat, May 4</span>
+            <div class="plan-title">Full Practice Exam 2 (Optional)</div>
+            <div class="plan-desc">Take another full practice exam if you feel you need it. Otherwise, rest and review key formulas one last time.</div>
+          </div>
+        </div>
+        <div class="plan-block">
+          <div class="plan-icon" style="background:#d63030; color: white;">🎓</div>
+          <div class="plan-right">
+            <span class="plan-time">Sun, May 5</span>
+            <div class="plan-title">🎓 AP Chemistry Exam Day!</div>
+            <div class="plan-desc">You've prepared well. Trust your knowledge, manage your time, and show the College Board what you know. Go get that 5! ⭐</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-note">
+        💡 <strong>Key:</strong> Stick to 20 minutes daily. Quality beats quantity. If you miss a day, don't panic — catch up the next day. Review mistakes obsessively. You've got this! 🌟
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div>
+      <div class="card">
+        <h2 class="section-title">💡 AP Chem Tips</h2>
+
+        <div class="tip-item">
+          <div class="tip-icon">🧪</div>
+          <div>
+            <div class="tip-title">Memorize Polyatomic Ions</div>
+            <div class="tip-desc">Post a list on your bathroom mirror — nitrate, sulfate, phosphate, carbonate, ammonium, hydroxide. You see it daily with zero extra effort.</div>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">✍️</div>
+          <div>
+            <div class="tip-title">Practice Free Response Questions</div>
+            <div class="tip-desc">FRQs are 50% of your score. Download released FRQs from CollegeBoard and write full structured answers — not just calculations.</div>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">📐</div>
+          <div>
+            <div class="tip-title">Always Use Dimensional Analysis</div>
+            <div class="tip-desc">Write unit conversions out even when it feels unnecessary. It prevents errors and earns partial credit on FRQs even with a wrong final answer.</div>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">🔁</div>
+          <div>
+            <div class="tip-title">Connect Topics Together</div>
+            <div class="tip-desc">AP Chem links everything — IMFs affect boiling points, which ties to vapor pressure and gas laws. Draw a concept map connecting all your units.</div>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">📋</div>
+          <div>
+            <div class="tip-title">Know Your Reference Sheet</div>
+            <div class="tip-desc">You get a formula + periodic table sheet on exam day. Practice using it now so you know exactly where constants and equations are when it counts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <em>"The expert in anything was once a beginner."</em>
+        Every session makes you sharper, Ava Miolla.<br>
+        <strong>You are so close — keep going! ⭐</strong>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Built with 🩷 by <strong>Carson Kochansky</strong> &nbsp;·&nbsp; AP Chemistry Exam: <strong>May 5, 2026</strong> &nbsp;·&nbsp; You've totally got this!
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="js-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon" id="js-modal-icon">📚</div>
+      <div>
+        <div class="modal-date" id="js-modal-date"></div>
+        <h2 class="modal-title" id="js-modal-title"></h2>
+      </div>
+    </div>
+    <div class="modal-description" id="js-modal-desc"></div>
+  </div>
+</div>
+
+<script>
+// ── COUNTDOWN ──────────────────────────────────────
+(function() {
+  const exam = new Date('2026-05-05T00:00:00');
+  const now  = new Date(); now.setHours(0,0,0,0);
+  const days = Math.max(0, Math.round((exam - now) / 86400000));
+  document.getElementById('js-days').textContent = days > 0 ? days : '🎓';
+})();
+
+// ── MOTIVATION ─────────────────────────────────────
+const MOTS = [
+  { icon:'🔥', title:'Chemistry is just applied math — and you know math!',        text:'Break every problem into steps and the answer will follow.' },
+  { icon:'🌱', title:'Progress beats perfection, every single day.',                text:'Even 30 minutes of focused study today is stronger than yesterday.' },
+  { icon:'⚡', title:'The work you put in now compounds like interest.',             text:'Future Ava will be so grateful for the prep you\'re doing right now.' },
+  { icon:'🧠', title:'AP scores reflect preparation, not talent.',                  text:'Every student who scores a 5 got there by showing up consistently.' },
+  { icon:'🌟', title:'You\'re building something amazing, one topic at a time.',    text:'Each concept you master today is a tool you\'ll have on exam day.' },
+  { icon:'💪', title:'Hard days make you sharper.',                                 text:'If it feels difficult, that\'s your brain forming new connections.' },
+  { icon:'🎯', title:'Focus on understanding, not just memorizing.',                text:'When you understand the "why," the "what" comes naturally — and so does the 5.' },
+];
+const m = MOTS[new Date().getDay() % MOTS.length];
+document.getElementById('js-mot-icon').textContent  = m.icon;
+document.getElementById('js-mot-title').textContent = m.title;
+document.getElementById('js-mot-text').textContent  = m.text;
+
+// ── CALENDAR ───────────────────────────────────────
+// April 1, 2026 = Wednesday (startDow = 3)
+// May   1, 2026 = Friday    (startDow = 5)
+
+const TOPIC_CLASS = {
+  'Atomic Structure':            't0',
+  'Periodic Trends':             't1',
+  'Chemical Bonding':            't2',
+  'Molecular Geometry & VSEPR':  't3',
+  'Intermolecular Forces':       't4',
+  'Stoichiometry & Reactions':   't5',
+  'Gas Laws':                    't6',
+  'Solutions & Colligative':     't7',
+  'Thermodynamics':              't8',
+  'Chemical Kinetics':           't9',
+  'Chemical Equilibrium':        't10',
+  'Acids & Bases':               't11',
+  'Electrochemistry':            't9',
+  'Nuclear Chemistry':           't10',
+};
+
+// April schedule
+// April 1 = Wed, April 30 = Thu
+const APRIL = {
+  1:  ['Atomic Structure',           'study'],
+  2:  ['Atomic Structure',           'study'],
+  3:  ['Periodic Trends',            'study'],
+  4:  ['🔄 Light Review',            'rev'],
+  5:  ['🔄 Light Review',            'rev'],
+  6:  ['Chemical Bonding',           'study'],
+  7:  ['Chemical Bonding',           'study'],
+  8:  ['Molecular Geometry & VSEPR', 'study'],
+  9:  ['Intermolecular Forces',      'study'],
+  10: ['Intermolecular Forces',      'study'],
+  11: ['🔄 Light Review',            'rev'],
+  12: ['🔄 Light Review',            'rev'],
+  13: ['Stoichiometry & Reactions',  'study'],
+  14: ['Stoichiometry & Reactions',  'study'],
+  15: ['Gas Laws',                   'study'],
+  16: ['Gas Laws',                   'study'],
+  17: ['Solutions & Colligative',    'study'],
+  18: ['🔄 Light Review',            'rev'],
+  19: ['🔄 Light Review',            'rev'],
+  20: ['Thermodynamics',             'study'],
+  21: ['Thermodynamics',             'study'],
+  22: ['Chemical Kinetics',          'study'],
+  23: ['Chemical Kinetics',          'study'],
+  24: ['Chemical Equilibrium',       'study'],
+  25: ['🔄 Light Review',            'rev'],
+  26: ['🔄 Light Review',            'rev'],
+  27: ['Acids & Bases',              'study'],
+  28: ['Acids & Bases',              'study'],
+  29: ['Electrochemistry',           'study'],
+  30: ['Nuclear Chemistry',          'study'],
+};
+
+// May 1–5
+const MAY = {
+  1: ['📝 Full Practice Exam',  'prac'],
+  2: ['🔄 Review',              'rev'],
+  3: ['🔄 Review',              'rev'],
+  4: ['📝 Full Practice Exam',  'prac'],
+  5: ['🎓 AP CHEM EXAM!',       'exam'],
+};
+
+function buildCal(id, startDow, total, schedule, monthName) {
+  const wrap = document.getElementById(id);
+  const HEADS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  HEADS.forEach((d, i) => {
+    const h = document.createElement('div');
+    h.className = 'cal-head' + (i===0||i===6 ? ' weekend' : '');
+    h.textContent = d;
+    wrap.appendChild(h);
+  });
+
+  for (let i = 0; i < startDow; i++) {
+    const e = document.createElement('div');
+    e.className = 'cal-cell empty';
+    wrap.appendChild(e);
+  }
+
+  for (let d = 1; d <= total; d++) {
+    const cell = document.createElement('div');
+    const info = schedule[d];
+    let cls = 'cal-cell ';
+
+    if (!info)                 cls += 'rev';
+    else if (info[1]==='exam') cls += 'exam-day';
+    else if (info[1]==='prac') cls += 'prac';
+    else if (info[1]==='rev')  cls += 'rev';
+    else                       cls += (TOPIC_CLASS[info[0]] || 't0');
+
+    cell.className = cls;
+    
+    // Add data attribute and click handler
+    const dateStr = monthName + ' ' + d;
+    cell.setAttribute('data-date', dateStr);
+    cell.style.cursor = 'pointer';
+    cell.addEventListener('click', function() {
+      jumpToDay(dateStr);
+    });
+
+    const num = document.createElement('div');
+    num.className = 'cal-num';
+    num.textContent = d;
+    cell.appendChild(num);
+
+    if (info) {
+      const topic = document.createElement('div');
+      topic.className = 'cal-topic';
+      topic.textContent = info[0];
+      cell.appendChild(topic);
+    }
+    wrap.appendChild(cell);
+  }
+}
+
+function jumpToDay(dateStr) {
+  // Find the plan-time element with this date
+  const planTimes = document.querySelectorAll('.plan-time');
+  for (let pt of planTimes) {
+    if (pt.textContent.includes(dateStr)) {
+      // Extract information from the plan-block
+      const planBlock = pt.closest('.plan-block');
+      if (planBlock) {
+        const icon = planBlock.querySelector('.plan-icon')?.textContent || '📚';
+        const date = pt.textContent;
+        const title = planBlock.querySelector('.plan-title')?.textContent || '';
+        const desc = planBlock.querySelector('.plan-desc')?.textContent || '';
+        
+        // Open modal with this information
+        openModal(icon, date, title, desc);
+      }
+      return;
+    }
+  }
+}
+
+function openModal(icon, date, title, desc) {
+  document.getElementById('js-modal-icon').textContent = icon;
+  document.getElementById('js-modal-date').textContent = date;
+  document.getElementById('js-modal-title').textContent = title;
+  document.getElementById('js-modal-desc').textContent = desc;
+  document.getElementById('js-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('js-modal').classList.remove('open');
+}
+
+// Close modal when clicking outside
+document.getElementById('js-modal')?.addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+buildCal('js-april', 3, 30, APRIL, 'Apr');
+buildCal('js-may',   5,  5, MAY, 'May');
+
+// ── PROGRESS TRACKER ───────────────────────────────
+const TOPICS = [
+  ['⚛️',  'Atomic Structure & Electron Config'],
+  ['📊',  'Periodic Trends'],
+  ['🔗',  'Chemical Bonding'],
+  ['🔷',  'Molecular Geometry & VSEPR'],
+  ['💧',  'Intermolecular Forces'],
+  ['⚖️',  'Stoichiometry & Reactions'],
+  ['🌬️', 'Gas Laws'],
+  ['🧂',  'Solutions & Colligative Properties'],
+  ['🔥',  'Thermodynamics'],
+  ['⏱️',  'Chemical Kinetics'],
+  ['⚡',  'Chemical Equilibrium'],
+  ['🧪',  'Acids & Bases (pH, Buffers)'],
+  ['🔋',  'Electrochemistry'],
+  ['☢️',  'Nuclear Chemistry'],
+  ['📝',  'Full Practice Exams'],
+];
+
+const STORAGE_KEY = 'ava-miolla-apchem-2026';
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
+}
+
+function refreshBar() {
+  const done = TOPICS.filter((_, i) => progress[i]).length;
+  const pct  = Math.round(done / TOPICS.length * 100);
+  document.getElementById('js-pbar').style.width = pct + '%';
+  document.getElementById('js-pbar-text').textContent = done + ' / ' + TOPICS.length + ' topics';
+}
+
+const grid = document.getElementById('js-topics');
+TOPICS.forEach(([emoji, name], i) => {
+  const item = document.createElement('div');
+  item.className = 'topic-item' + (progress[i] ? ' done' : '');
+  item.setAttribute('role', 'checkbox');
+  item.setAttribute('aria-checked', progress[i] ? 'true' : 'false');
+  item.setAttribute('tabindex', '0');
+  item.innerHTML =
+    `<div class="topic-cb">${progress[i] ? '✓' : ''}</div>` +
+    `<span class="topic-name">${emoji} ${name}</span>`;
+
+  function toggle() {
+    progress[i] = !progress[i];
+    saveProgress();
+    item.className = 'topic-item' + (progress[i] ? ' done' : '');
+    item.setAttribute('aria-checked', progress[i] ? 'true' : 'false');
+    item.querySelector('.topic-cb').textContent = progress[i] ? '✓' : '';
+    refreshBar();
+  }
+
+  item.addEventListener('click', toggle);
+  item.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter') { e.preventDefault(); toggle(); } });
+  grid.appendChild(item);
+});
+
+refreshBar();
+</script>
+</body>
+</html>
